@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Musharraf Imam | Data, Business, Reporting, Operations & Documentation Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070b14',
+                            900: '#0b1120',
+                            800: '#0f172a',
+                            700: '#1e293b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle glassmorphism and animations */
+        body {
+            background-color: #070b14;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.35);
+            box-shadow: 0 12px 32px -12px rgba(14, 165, 233, 0.2);
+        }
+        .role-highlight {
+            border-color: rgba(16, 185, 129, 0.65) !important;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 16px 36px -12px rgba(16, 185, 129, 0.25) !important;
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.14), transparent 45%),
+                        radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.12), transparent 40%);
+        }
+        /* Print Styles for clean Resume Print/PDF Export */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            header, .no-print, #role-switcher-container, #project-filters, #mobile-menu {
+                display: none !important;
+            }
+            .glass-card {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                color: #0f172a !important;
+                break-inside: avoid;
+            }
+            h1, h2, h3, h4, p, span, li, a {
+                color: #0f172a !important;
+            }
+            .print-bg-light {
+                background: #f8fafc !important;
+            }
+            section {
+                padding-top: 1rem !important;
+                padding-bottom: 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+    <!-- Toast Notification for Copy Actions -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-emerald-500/95 px-4 py-3 text-sm font-medium text-slate-950 shadow-xl transition-all duration-300 no-print">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-msg">Copied to clipboard!</span>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-navy-950/85 backdrop-blur-md no-print">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+            <!-- Brand / Logo -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 font-bold text-slate-950 shadow-lg shadow-cyan-500/20">
+                    MI
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-sm font-bold tracking-wide text-white group-hover:text-cyan-300 transition">Md Musharraf Imam</span>
+                    <span class="block text-[11px] font-medium text-slate-400">Analytics • MIS • Operations</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#skills" class="hover:text-cyan-400 transition">Skills</a>
+                <a href="#projects" class="hover:text-cyan-400 transition">Projects</a>
+                <a href="#experience" class="hover:text-cyan-400 transition">Experience</a>
+                <a href="#education" class="hover:text-cyan-400 transition">Education</a>
+                <a href="#achievements" class="hover:text-cyan-400 transition">Achievements</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-cyan-500/20 hover:from-cyan-400 hover:to-blue-500 transition cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Download / Print Resume</span>
+                </button>
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="inline-flex md:hidden items-center justify-center rounded-xl border border-slate-700 bg-slate-800/70 p-2.5 text-slate-200 hover:border-cyan-400 hover:text-cyan-300 transition">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-navy-900 px-4 py-4 space-y-2">
+            <a href="#skills" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Skills Matrix</a>
+            <a href="#projects" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Featured Projects</a>
+            <a href="#experience" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Experience & Training</a>
+            <a href="#education" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Education (B.E., 12th, 10th)</a>
+            <a href="#achievements" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Achievements & Certifications</a>
+            <button onclick="window.print()" class="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2.5 text-sm font-semibold text-white">
+                <i class="fa-solid fa-print"></i>
+                <span>Download / Print Resume</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="top" class="relative hero-glow pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+            <!-- Availability & Location Pill -->
+            <div class="mb-6 flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Available Immediately
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-800/60 px-3.5 py-1.5 text-xs font-medium text-slate-300">
+                    <i class="fa-solid fa-location-dot text-cyan-400"></i>
+                    Based in Patna, India • Open to Pan-India & Gulf / GCC (Saudi Arabia, UAE, Qatar, Oman)
+                </span>
+            </div>
+
+            <!-- Interactive Role Focus Switcher -->
+            <div id="role-switcher-container" class="mb-8 rounded-2xl border border-slate-800 bg-slate-900/70 p-3 sm:p-4 no-print">
+                <div class="mb-2.5 flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">
+                        <i class="fa-solid fa-sliders mr-1.5"></i>Recruiter Role Focus Switcher
+                    </span>
+                    <span class="text-[11px] text-slate-400 hidden sm:inline">Select a role to tailor headline, summary & highlight relevant skills/projects</span>
+                </div>
+                <div class="flex flex-wrap gap-2" id="role-buttons">
+                    <button data-role="all" class="role-btn active rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20">
+                        All Roles
+                    </button>
+                    <button data-role="data_analyst" class="role-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/70">
+                        Data Analyst
+                    </button>
+                    <button data-role="business_analyst" class="role-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/70">
+                        Business Analyst
+                    </button>
+                    <button data-role="reporting_analyst" class="role-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/70">
+                        Reporting Analyst
+                    </button>
+                    <button data-role="operations_analyst" class="role-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/70">
+                        Operations Analyst
+                    </button>
+                    <button data-role="document_controller" class="role-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/70">
+                        Document Controller
+                    </button>
+                    <button data-role="data_entry" class="role-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/70">
+                        Data Entry Operator
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Hero Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8">
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+                        Md Musharraf Imam
+                    </h1>
+                    <p id="hero-headline" class="mt-3 text-lg sm:text-2xl font-semibold bg-gradient-to-r from-cyan-400 via-blue-400 to-emerald-400 bg-clip-text text-transparent">
+                        Data Analyst | Business & Reporting Analyst | Operations, Document Control & Data Entry
+                    </p>
+                    <p id="hero-summary" class="mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-slate-300">
+                        Computer Science Engineer (CGPA 8.745) with hands-on experience across SQL, Advanced Excel, Power BI, Python, MIS reporting, operational case tracking, and accurate documentation. Built four end-to-end analytics projects, queried 100K+ row datasets, and delivered structured issue resolution and record-keeping in fast-paced environments.
+                    </p>
+
+                    <!-- Quick Contact Buttons -->
+                    <div class="mt-7 flex flex-wrap items-center gap-3 no-print">
+                        <a href="mailto:mdmusharrafimam801109@gmail.com" class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/20">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>Email Me</span>
+                        </a>
+                        <a href="tel:+917209982950" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm font-semibold text-slate-100 hover:border-cyan-400 hover:text-cyan-300 transition">
+                            <i class="fa-solid fa-phone text-cyan-400"></i>
+                            <span>+91 7209982950</span>
+                        </a>
+                        <a href="https://linkedin.com/in/md-musharraf-imam" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm font-semibold text-slate-100 hover:border-blue-400 hover:text-blue-300 transition">
+                            <i class="fa-brands fa-linkedin text-blue-400"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/Mdmusharrafimam" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm font-semibold text-slate-100 hover:border-slate-400 hover:text-white transition">
+                            <i class="fa-brands fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <button onclick="copyText('mdmusharrafimam801109@gmail.com', 'Email address copied!')" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/70 px-3.5 py-2.5 text-xs font-medium text-slate-300 hover:border-emerald-400 hover:text-emerald-300 transition cursor-pointer" title="Copy Email">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copy Email</span>
+                        </button>
+                    </div>
+
+                    <!-- Print-only Contact Line -->
+                    <div class="hidden print:block mt-3 text-xs text-slate-700">
+                        Patna, Bihar, India | +91 7209982950 | mdmusharrafimam801109@gmail.com | linkedin.com/in/md-musharraf-imam | github.com/Mdmusharrafimam
+                    </div>
+                </div>
+
+                <!-- Target Roles Executive Card -->
+                <div class="lg:col-span-4">
+                    <div class="glass-card rounded-2xl p-5 sm:p-6">
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-3">
+                            <i class="fa-solid fa-bullseye mr-1.5"></i>Target Roles
+                        </h2>
+                        <ul class="space-y-2 text-sm text-slate-200">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Data Analyst</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Business Analyst</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Reporting / MIS Analyst</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Operations Analyst</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Document Controller</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Data Entry Operator</li>
+                        </ul>
+                        <div class="mt-4 pt-4 border-t border-slate-700/70 text-xs text-slate-400 flex items-center justify-between gap-2">
+                            <span>Open Locations:</span>
+                            <span class="font-semibold text-emerald-300 text-right">Pan-India & Gulf / GCC</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Stats Bar -->
+            <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card rounded-2xl p-4 sm:p-5 text-center sm:text-left">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400">8.745</div>
+                    <div class="mt-1 text-xs sm:text-sm font-medium text-slate-300">CGPA (B.E. CSE)</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-5 text-center sm:text-left">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">4+</div>
+                    <div class="mt-1 text-xs sm:text-sm font-medium text-slate-300">End-to-End Projects</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-5 text-center sm:text-left">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-blue-400">100K+</div>
+                    <div class="mt-1 text-xs sm:text-sm font-medium text-slate-300">Rows Queried</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-5 text-center sm:text-left">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-cyan-300">95.70%ile</div>
+                    <div class="mt-1 text-xs sm:text-sm font-medium text-slate-300">Young Turks 2026</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Matrix Section -->
+    <section id="skills" class="py-14 sm:py-16 border-t border-slate-800/70">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Core Competencies</span>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Skills Matrix</h2>
+                <p class="mt-2 text-sm text-slate-400">Structured technical, analytical, reporting, and operational documentation capabilities.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Card 1: Data Analytics & Visualization -->
+                <div class="skill-card glass-card rounded-2xl p-6" data-roles="all data_analyst business_analyst reporting_analyst">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+                            <i class="fa-solid fa-chart-line text-lg"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Data Analytics & Visualization</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Power BI</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Tableau</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Exploratory Data Analysis (EDA)</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">KPI Reporting</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Data Modelling</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Databases & Programming -->
+                <div class="skill-card glass-card rounded-2xl p-6" data-roles="all data_analyst business_analyst reporting_analyst">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+                            <i class="fa-solid fa-database text-lg"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Databases & Programming</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">MySQL 8.0</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Joins & Aggregations</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Subqueries & CTEs</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Window Functions</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Stored Procedures & Triggers</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Python (Pandas, NumPy, Matplotlib)</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Java</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Advanced Excel & MIS Reporting -->
+                <div class="skill-card glass-card rounded-2xl p-6" data-roles="all data_analyst business_analyst reporting_analyst operations_analyst document_controller data_entry">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                            <i class="fa-solid fa-file-excel text-lg"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Advanced Excel & MIS Reporting</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Pivot Tables</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Power Query</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Power Pivot</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">VLOOKUP & XLOOKUP</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Conditional Formatting</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Automated Dashboards</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Operations, Document Control & Data Entry -->
+                <div class="skill-card glass-card rounded-2xl p-6 md:col-span-2 lg:col-span-2" data-roles="all operations_analyst document_controller data_entry reporting_analyst">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+                            <i class="fa-solid fa-folder-open text-lg"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Operations, Document Control & Data Entry</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Data Entry</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Data Validation</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Data Cleaning</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Accuracy Checking</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Record Keeping</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">File Organization</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Case Documentation</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Issue Tracking</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Coordination & Follow-up</span>
+                    </div>
+                </div>
+
+                <!-- Card 5: Tools & Platforms -->
+                <div class="skill-card glass-card rounded-2xl p-6" data-roles="all data_analyst business_analyst">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/15 text-purple-400">
+                            <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Tools & Platforms</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Git</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">GitHub</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">Jupyter Notebook</span>
+                        <span class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-200">VS Code</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-14 sm:py-16 border-t border-slate-800/70 bg-navy-900/40">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Hands-On Portfolio</span>
+                    <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Featured Projects</h2>
+                    <p class="mt-2 text-sm text-slate-400">End-to-end analytics, SQL database design, and automated MIS reporting dashboards.</p>
+                </div>
+
+                <!-- Project Filter Buttons -->
+                <div id="project-filters" class="flex flex-wrap gap-2 no-print">
+                    <button data-filter="all" class="filter-btn active rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-cyan-500 text-slate-950 transition cursor-pointer">All</button>
+                    <button data-filter="powerbi" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:text-white transition cursor-pointer">Power BI</button>
+                    <button data-filter="sql" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:text-white transition cursor-pointer">SQL</button>
+                    <button data-filter="excel" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:text-white transition cursor-pointer">Excel</button>
+                    <button data-filter="python" class="filter-btn rounded-xl px-3.5 py-1.5 text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:text-white transition cursor-pointer">Python</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+                <!-- Project 1 -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-tags="python sql powerbi" data-roles="all data_analyst business_analyst reporting_analyst">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300">
+                                <i class="fa-solid fa-cart-shopping"></i> Retail Analytics
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">Jun 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Retail Customer Behaviour Analysis</h3>
+                        <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                            Performed exploratory analysis and customer segmentation to study revenue drivers, discount impact, and product performance. Built an end-to-end pipeline from data cleaning to Power BI dashboard.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-2">
+                        <span class="rounded-md bg-blue-500/15 px-2.5 py-1 text-[11px] font-semibold text-blue-300">Python</span>
+                        <span class="rounded-md bg-blue-500/15 px-2.5 py-1 text-[11px] font-semibold text-blue-300">Pandas</span>
+                        <span class="rounded-md bg-cyan-500/15 px-2.5 py-1 text-[11px] font-semibold text-cyan-300">MySQL</span>
+                        <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-300">Power BI</span>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-tags="powerbi sql excel" data-roles="all data_analyst business_analyst reporting_analyst operations_analyst">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+                                <i class="fa-solid fa-chart-pie"></i> Sales KPI Dashboard
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">May 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Adidas Sales Analytics Dashboard</h3>
+                        <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                            Visualised INR 12 Crore+ sales, INR 4.7 Crore+ profit, and 2M units across Online, Outlet, and In-store channels. Identified Street Footwear as top category (37.35% share) and Q3 as strongest quarter.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-2">
+                        <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-300">Power BI</span>
+                        <span class="rounded-md bg-cyan-500/15 px-2.5 py-1 text-[11px] font-semibold text-cyan-300">SQL</span>
+                        <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">Excel</span>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-tags="sql" data-roles="all data_analyst operations_analyst document_controller data_entry">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-500/15 px-3 py-1 text-xs font-semibold text-blue-300">
+                                <i class="fa-solid fa-hospital"></i> Relational Database
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">Apr 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Healthcare Data Intelligence System</h3>
+                        <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                            Designed a 6-table relational database with 500+ rows of hospital data. Wrote 30+ SQL queries across three difficulty levels including JOINs, aggregations, CASE, CTEs, and window functions.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-2">
+                        <span class="rounded-md bg-cyan-500/15 px-2.5 py-1 text-[11px] font-semibold text-cyan-300">MySQL 8.0</span>
+                        <span class="rounded-md bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-300">CTEs & Window Functions</span>
+                        <span class="rounded-md bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-300">6-Table Schema</span>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-tags="excel" data-roles="all reporting_analyst operations_analyst document_controller data_entry">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+                                <i class="fa-solid fa-table"></i> MIS & Excel Automation
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">Mar 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Real Mart Sales Dashboard</h3>
+                        <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                            Built a slicer-driven automated dashboard covering INR 6.59 Lakh+ sales and 2,064 orders, analysing sales trends, customer behaviour, and product performance.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-2">
+                        <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">Excel</span>
+                        <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">Power Query</span>
+                        <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">Power Pivot</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Training Section -->
+    <section id="experience" class="py-14 sm:py-16 border-t border-slate-800/70">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Career Journey</span>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Experience & Training</h2>
+            </div>
+
+            <div class="relative border-l-2 border-slate-800 ml-3 sm:ml-4 space-y-8">
+                <!-- Experience 1 -->
+                <div class="relative pl-7 sm:pl-9">
+                    <span class="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-cyan-400 bg-navy-950"></span>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Operations Customer Expert I</h3>
+                                <p class="text-sm font-medium text-cyan-400">Teleperformance, Bengaluru</p>
+                            </div>
+                            <span class="inline-flex w-fit items-center rounded-full bg-slate-800 border border-slate-700 px-3 py-1 text-xs font-semibold text-slate-300">
+                                May 2026 – Aug 2026
+                            </span>
+                        </div>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                            Diagnosed customer issues, coordinated with internal teams, maintained detailed case documentation and records throughout resolution, and tracked case status with accurate follow-ups.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="relative pl-7 sm:pl-9">
+                    <span class="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-emerald-400 bg-navy-950"></span>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Data Analyst Trainee / Intern</h3>
+                                <p class="text-sm font-medium text-emerald-400">Besant Technologies, Bengaluru</p>
+                            </div>
+                            <span class="inline-flex w-fit items-center rounded-full bg-slate-800 border border-slate-700 px-3 py-1 text-xs font-semibold text-slate-300">
+                                Dec 2025 – May 2026
+                            </span>
+                        </div>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                            Cleaned, validated, and transformed data; ran SQL queries on 100,000+ row datasets; built Excel dashboards (Pivot Tables, Power Query) and prepared KPI-based revenue/profit reports.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Experience 3 -->
+                <div class="relative pl-7 sm:pl-9">
+                    <span class="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-blue-400 bg-navy-950"></span>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Social Entrepreneurship Intern (Remote)</h3>
+                                <p class="text-sm font-medium text-blue-400">Hamari Pahchan NGO</p>
+                            </div>
+                            <span class="inline-flex w-fit items-center rounded-full bg-slate-800 border border-slate-700 px-3 py-1 text-xs font-semibold text-slate-300">
+                                Oct 2024 – Dec 2024
+                            </span>
+                        </div>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                            Analysed campaign data to improve outreach, contributing to 25% growth in volunteer engagement.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section (B.E., 12th, 10th) -->
+    <section id="education" class="py-14 sm:py-16 border-t border-slate-800/70 bg-navy-900/40">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Academic Background</span>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Education</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- B.E. -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+                                <i class="fa-solid fa-graduation-cap text-lg"></i>
+                            </span>
+                            <span class="rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-bold text-cyan-300">2022 – 2026</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">B.E. in Computer Science and Engineering</h3>
+                        <p class="mt-2 text-sm text-slate-300">Vinayaka Mission's Kirupananda Variyar Engineering College, Salem, Tamil Nadu</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Score</span>
+                        <span class="text-sm font-bold text-emerald-400">CGPA: 8.745</span>
+                    </div>
+                </div>
+
+                <!-- 12th -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+                                <i class="fa-solid fa-school text-lg"></i>
+                            </span>
+                            <span class="rounded-full bg-blue-500/15 px-3 py-1 text-xs font-bold text-blue-300">2020</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Higher Secondary Education (12th - Intermediate)</h3>
+                        <p class="mt-2 text-sm text-slate-300">Bihar School Examination Board (BSEB), Bihar</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Score</span>
+                        <span class="text-sm font-bold text-emerald-400">Percentage: 58.2%</span>
+                    </div>
+                </div>
+
+                <!-- 10th -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                                <i class="fa-solid fa-book-open text-lg"></i>
+                            </span>
+                            <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">2018</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Secondary Education (10th - Matriculation)</h3>
+                        <p class="mt-2 text-sm text-slate-300">Bihar School Examination Board (BSEB), Bihar</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Score</span>
+                        <span class="text-sm font-bold text-emerald-400">Percentage: 70.6%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements, Hackathons & Certifications Section -->
+    <section id="achievements" class="py-14 sm:py-16 border-t border-slate-800/70">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Recognition & Credentials</span>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Achievements, Hackathons & Certifications</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Achievements & Hackathons -->
+                <div class="lg:col-span-7 glass-card rounded-2xl p-6">
+                    <h3 class="text-base font-bold text-white mb-5 flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-amber-400"></i>
+                        Achievements & Hackathons
+                    </h3>
+                    <ul class="space-y-4 text-sm text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-award text-emerald-400 mt-1"></i>
+                            <div>
+                                <strong class="text-white">Naukri Campus Young Turks 2026:</strong> Certificate of Merit (95.70 percentile in Round 1; Rank 2,372 in Round 2 - Coding, Data Science & AI).
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-file-lines text-cyan-400 mt-1"></i>
+                            <div>
+                                <strong class="text-white">National Conference Paper Presentation (Apr 2025):</strong> Presented "Airbnb Accommodation Web App" at National Conference on Next-Gen Computing, VMKV Arts & Science College.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-microchip text-blue-400 mt-1"></i>
+                            <div>
+                                <strong class="text-white">Smart India Hackathon 2024:</strong> AI-driven inspection and assessment of educational institutions using Computer Vision & ML.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-droplet text-cyan-300 mt-1"></i>
+                            <div>
+                                <strong class="text-white">Smart India Hackathon 2023:</strong> AI-enabled "Water Well Predictor" for groundwater analysis.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Certifications -->
+                <div class="lg:col-span-5 glass-card rounded-2xl p-6">
+                    <h3 class="text-base font-bold text-white mb-5 flex items-center gap-2">
+                        <i class="fa-solid fa-certificate text-cyan-400"></i>
+                        Certifications
+                    </h3>
+                    <ul class="space-y-3.5 text-sm text-slate-300">
+                        <li class="flex items-center gap-3 rounded-xl bg-slate-800/60 border border-slate-700/60 px-3.5 py-2.5">
+                            <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                            <span>AWS Solutions Architecture Job Simulation (Forage)</span>
+                        </li>
+                        <li class="flex items-center gap-3 rounded-xl bg-slate-800/60 border border-slate-700/60 px-3.5 py-2.5">
+                            <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                            <span>Generative AI Mastermind (Outskill)</span>
+                        </li>
+                        <li class="flex items-center gap-3 rounded-xl bg-slate-800/60 border border-slate-700/60 px-3.5 py-2.5">
+                            <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                            <span>Product Management 101 (Simplilearn)</span>
+                        </li>
+                        <li class="flex items-center gap-3 rounded-xl bg-slate-800/60 border border-slate-700/60 px-3.5 py-2.5">
+                            <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                            <span>Basics of Business Communication (Infosys)</span>
+                        </li>
+                        <li class="flex items-center gap-3 rounded-xl bg-slate-800/60 border border-slate-700/60 px-3.5 py-2.5">
+                            <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                            <span>Academic Process Mining Fundamentals</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open Positions, Languages & Contact Section -->
+    <section id="contact" class="py-14 sm:py-16 border-t border-slate-800/70 bg-navy-900/40">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Hiring & Relocation</span>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Open Positions & Contact</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Open Positions & Relocation Card -->
+                <div class="lg:col-span-7 glass-card rounded-2xl p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-briefcase text-cyan-400"></i>
+                            Open For Full-Time & Contract Roles
+                        </h3>
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                            Immediate Joiner
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Actively seeking opportunities in <strong class="text-white">Data Analytics, Business Analysis, Reporting/MIS, Operations, Document Control, and Data Entry</strong>.
+                    </p>
+                    <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="rounded-xl bg-slate-800/60 border border-slate-700/70 p-4">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-1">
+                                <i class="fa-solid fa-earth-asia mr-1"></i> Preferred Locations
+                            </div>
+                            <p class="text-sm font-medium text-white">Pan-India (Anywhere in India)</p>
+                            <p class="text-xs text-emerald-300 mt-1">&amp; Gulf / GCC (Saudi Arabia, UAE, Qatar, Oman, etc.)</p>
+                        </div>
+                        <div class="rounded-xl bg-slate-800/60 border border-slate-700/70 p-4">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-1">
+                                <i class="fa-solid fa-language mr-1"></i> Personal Details
+                            </div>
+                            <p class="text-sm text-slate-200"><strong class="text-white">Languages:</strong> English, Hindi, Urdu</p>
+                            <p class="text-sm text-slate-200 mt-1"><strong class="text-white">Nationality:</strong> Indian</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direct Contact Card -->
+                <div class="lg:col-span-5 glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-address-card text-emerald-400"></i>
+                            Direct Contact
+                        </h3>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-phone text-cyan-400 w-4"></i>
+                                <a href="tel:+917209982950" class="hover:text-cyan-300 transition">+91 7209982950</a>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-envelope text-cyan-400 w-4"></i>
+                                <a href="mailto:mdmusharrafimam801109@gmail.com" class="hover:text-cyan-300 transition break-all">mdmusharrafimam801109@gmail.com</a>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-brands fa-linkedin text-blue-400 w-4"></i>
+                                <a href="https://linkedin.com/in/md-musharraf-imam" target="_blank" rel="noopener noreferrer" class="hover:text-blue-300 transition">linkedin.com/in/md-musharraf-imam</a>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-brands fa-github text-slate-300 w-4"></i>
+                                <a href="https://github.com/Mdmusharrafimam" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">github.com/Mdmusharrafimam</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-800 no-print">
+                        <a href="mailto:mdmusharrafimam801109@gmail.com" class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:from-cyan-400 hover:to-emerald-400 transition">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Get In Touch</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-navy-950 py-10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                <div>
+                    <h4 class="text-base font-bold text-white">Md Musharraf Imam</h4>
+                    <p class="mt-1 text-xs text-slate-400">Patna, Bihar, India</p>
+                    <p class="mt-1 text-xs text-emerald-400 font-medium">Available Immediately • Open to Pan-India & Gulf / GCC</p>
+                </div>
+
+                <div class="text-xs sm:text-sm text-slate-300 md:text-center">
+                    <span class="font-semibold text-white">Languages:</span> English, Hindi, Urdu
+                </div>
+
+                <div class="flex flex-wrap md:justify-end gap-3 no-print">
+                    <a href="mailto:mdmusharrafimam801109@gmail.com" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400 hover:text-cyan-300 transition">
+                        <i class="fa-solid fa-envelope mr-1"></i> Email
+                    </a>
+                    <a href="tel:+917209982950" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400 hover:text-cyan-300 transition">
+                        <i class="fa-solid fa-phone mr-1"></i> Phone
+                    </a>
+                    <a href="https://linkedin.com/in/md-musharraf-imam" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 hover:border-blue-400 hover:text-blue-300 transition">
+                        <i class="fa-brands fa-linkedin mr-1"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/Mdmusharrafimam" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 hover:border-slate-400 hover:text-white transition">
+                        <i class="fa-brands fa-github mr-1"></i> GitHub
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-800/70 text-center text-xs text-slate-500">
+                © 2026 Md Musharraf Imam. Designed for Data Analytics, Business Analysis, Reporting, Operations & Documentation Roles.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        // Role Focus Switcher Data
+        const roleProfiles = {
+            all: {
+                headline: "Data Analyst | Business & Reporting Analyst | Operations, Document Control & Data Entry",
+                summary: "Computer Science Engineer (CGPA 8.745) with hands-on experience across SQL, Advanced Excel, Power BI, Python, MIS reporting, operational case tracking, and accurate documentation. Immediately available for full-time or contract roles across Pan-India and Gulf / GCC."
+            },
+            data_analyst: {
+                headline: "Data Analyst | SQL (MySQL 8.0) • Power BI • Python • Advanced Excel",
+                summary: "Analytical Computer Science Engineer (8.745 CGPA) experienced in querying 100K+ row datasets with MySQL (CTEs, Window Functions, Joins), performing EDA in Python (Pandas, NumPy, Matplotlib), and building interactive Power BI dashboards. Open to Pan-India & Gulf / GCC."
+            },
+            business_analyst: {
+                headline: "Business Analyst | KPI Reporting • Revenue & Customer Insights • Process Mining",
+                summary: "Data-driven Business Analyst skilled in translating sales, customer, and operational data into actionable business recommendations. Built INR 12 Crore+ sales dashboards, customer segmentation models, and stakeholder-ready reports. Open to Pan-India & Gulf / GCC."
+            },
+            reporting_analyst: {
+                headline: "Reporting & MIS Analyst | Automated Excel Dashboards • Power Query • Power BI",
+                summary: "Detail-oriented Reporting & MIS specialist proficient in Advanced Excel (Pivot Tables, Power Query, Power Pivot, VLOOKUP/XLOOKUP), Power BI, and SQL. Proven ability to automate slicer-driven dashboards and deliver accurate revenue, profit, and KPI reports."
+            },
+            operations_analyst: {
+                headline: "Operations Analyst | Case Resolution • Cross-Team Coordination • Process Tracking",
+                summary: "Operations-focused Computer Science Engineer with corporate experience at Teleperformance diagnosing customer issues, coordinating with internal teams, tracking case lifecycles, and maintaining structured operational records. Open to Pan-India & Gulf / GCC."
+            },
+            document_controller: {
+                headline: "Document Controller | Record Keeping • File Organization • Case Documentation",
+                summary: "Organized and detail-oriented professional with hands-on experience in case documentation, record keeping, file organization, issue tracking, and structured follow-ups. Proficient in Advanced Excel and database management. Immediately available for Pan-India & Gulf / GCC."
+            },
+            data_entry: {
+                headline: "Data Entry Operator | High-Accuracy Data Entry • Data Validation • Data Cleaning",
+                summary: "Accurate and reliable Data Entry Operator skilled in data entry, data validation, data cleaning, accuracy checking, and MIS reporting using Advanced Excel and SQL. Immediately available for full-time or contract roles across Pan-India and Gulf / GCC."
+            }
+        };
+
+        // Initialize interactive handlers
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Role Focus Switcher
+            const roleButtons = document.querySelectorAll('.role-btn');
+            const heroHeadline = document.getElementById('hero-headline');
+            const heroSummary = document.getElementById('hero-summary');
+            const skillCards = document.querySelectorAll('.skill-card');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            roleButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selectedRole = btn.dataset.role;
+
+                    // Update button active styles
+                    roleButtons.forEach(b => {
+                        b.classList.remove('active', 'bg-cyan-500', 'text-slate-950', 'font-semibold', 'shadow-md', 'shadow-cyan-500/20');
+                        b.classList.add('bg-slate-800/90', 'text-slate-300', 'font-medium', 'border', 'border-slate-700/70');
+                    });
+                    btn.classList.remove('bg-slate-800/90', 'text-slate-300', 'font-medium', 'border', 'border-slate-700/70');
+                    btn.classList.add('active', 'bg-cyan-500', 'text-slate-950', 'font-semibold', 'shadow-md', 'shadow-cyan-500/20');
+
+                    // Update Hero Headline & Summary
+                    if (roleProfiles[selectedRole]) {
+                        heroHeadline.textContent = roleProfiles[selectedRole].headline;
+                        heroSummary.textContent = roleProfiles[selectedRole].summary;
+                    }
+
+                    // Highlight relevant skills and projects
+                    skillCards.forEach(card => {
+                        const roles = card.dataset.roles.split(' ');
+                        if (selectedRole !== 'all' && roles.includes(selectedRole)) {
+                            card.classList.add('role-highlight');
+                            card.classList.remove('opacity-60');
+                        } else if (selectedRole === 'all') {
+                            card.classList.remove('role-highlight', 'opacity-60');
+                        } else {
+                            card.classList.remove('role-highlight');
+                            card.classList.add('opacity-60');
+                        }
+                    });
+
+                    projectCards.forEach(card => {
+                        const roles = card.dataset.roles.split(' ');
+                        if (selectedRole !== 'all' && roles.includes(selectedRole)) {
+                            card.classList.add('role-highlight');
+                        } else {
+                            card.classList.remove('role-highlight');
+                        }
+                    });
+                });
+            });
+
+            // Project Filter Buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+
+                    filterButtons.forEach(b => {
+                        b.classList.remove('active', 'bg-cyan-500', 'text-slate-950', 'font-semibold');
+                        b.classList.add('bg-slate-800', 'text-slate-300', 'font-medium', 'border', 'border-slate-700');
+                    });
+                    btn.classList.remove('bg-slate-800', 'text-slate-300', 'font-medium', 'border', 'border-slate-700');
+                    btn.classList.add('active', 'bg-cyan-500', 'text-slate-950', 'font-semibold');
+
+                    projectCards.forEach(card => {
+                        const tags = card.dataset.tags.split(' ');
+                        if (filter === 'all' || tags.includes(filter)) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+
+        // Copy to Clipboard helper (using execCommand for iframe compatibility)
+        function copyText(text, message) {
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(message || 'Copied!');
+            } catch (err) {
+                showToast('Unable to copy automatically.');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
