@@ -57,31 +57,107 @@
             background: radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.14), transparent 45%),
                         radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.12), transparent 40%);
         }
-        /* Print Styles for clean Resume Print/PDF Export */
+        /* Hide dedicated print resume on screen */
+        #print-resume {
+            display: none;
+        }
+        /* Dedicated Compact A4 Print Styles (1-2 Pages Max) */
+        @page {
+            size: A4;
+            margin: 10mm 12mm;
+        }
         @media print {
-            body {
+            html, body {
                 background: #ffffff !important;
                 color: #0f172a !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                font-family: 'Inter', Arial, sans-serif !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
-            header, .no-print, #role-switcher-container, #project-filters, #mobile-menu {
+            #web-portfolio, #toast {
                 display: none !important;
             }
-            .glass-card {
-                background: #ffffff !important;
-                border: 1px solid #cbd5e1 !important;
-                box-shadow: none !important;
+            #print-resume {
+                display: block !important;
+                width: 100% !important;
                 color: #0f172a !important;
+                font-size: 9.8pt !important;
+                line-height: 1.38 !important;
+            }
+            .pr-header {
+                border-bottom: 1.5pt solid #0f172a;
+                padding-bottom: 6pt;
+                margin-bottom: 8pt;
+            }
+            .pr-name {
+                font-size: 17pt !important;
+                font-weight: 800 !important;
+                letter-spacing: 0.4pt;
+                color: #0f172a !important;
+                margin: 0 !important;
+            }
+            .pr-headline {
+                font-size: 10pt !important;
+                font-weight: 600 !important;
+                color: #1e293b !important;
+                margin: 2pt 0 4pt 0 !important;
+            }
+            .pr-contact {
+                font-size: 8.6pt !important;
+                color: #334155 !important;
+                margin: 0 !important;
+            }
+            .pr-section {
+                margin-bottom: 8pt;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .pr-section-title {
+                font-size: 10.5pt !important;
+                font-weight: 700 !important;
+                text-transform: uppercase;
+                letter-spacing: 0.6pt;
+                color: #0f172a !important;
+                border-bottom: 0.75pt solid #cbd5e1;
+                padding-bottom: 2pt;
+                margin: 0 0 4pt 0 !important;
+            }
+            .pr-item {
+                margin-bottom: 5pt;
                 break-inside: avoid;
             }
-            h1, h2, h3, h4, p, span, li, a {
+            .pr-item-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 8pt;
+            }
+            .pr-item-title {
+                font-weight: 700 !important;
                 color: #0f172a !important;
+                font-size: 9.8pt !important;
             }
-            .print-bg-light {
-                background: #f8fafc !important;
+            .pr-item-meta {
+                font-size: 8.8pt !important;
+                font-weight: 600 !important;
+                color: #475569 !important;
+                white-space: nowrap;
             }
-            section {
-                padding-top: 1rem !important;
-                padding-bottom: 1rem !important;
+            .pr-list {
+                margin: 2pt 0 0 13pt !important;
+                padding: 0 !important;
+                list-style-type: disc !important;
+            }
+            .pr-list li {
+                margin-bottom: 1.5pt !important;
+                color: #1e293b !important;
+            }
+            .pr-grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4pt 12pt;
             }
         }
     </style>
@@ -94,6 +170,8 @@
         <span id="toast-msg">Copied to clipboard!</span>
     </div>
 
+    <!-- Web Portfolio Wrapper (Hidden during Print) -->
+    <div id="web-portfolio">
     <!-- Sticky Navigation Bar -->
     <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-navy-950/85 backdrop-blur-md no-print">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
@@ -817,6 +895,155 @@
             </div>
         </div>
     </footer>
+    </div><!-- End #web-portfolio -->
+
+    <!-- Dedicated Compact ATS Print Resume (Visible ONLY during window.print()) -->
+    <div id="print-resume" aria-hidden="true">
+        <!-- Header -->
+        <div class="pr-header">
+            <h1 class="pr-name">MD MUSHARRAF IMAM</h1>
+            <p id="print-headline" class="pr-headline">Data Analyst | Business &amp; Reporting Analyst | Operations, Document Control &amp; Data Entry</p>
+            <p class="pr-contact">
+                Patna, Bihar, India &nbsp;|&nbsp; +91 7209982950 &nbsp;|&nbsp; mdmusharrafimam801109@gmail.com &nbsp;|&nbsp; linkedin.com/in/md-musharraf-imam &nbsp;|&nbsp; github.com/Mdmusharrafimam
+            </p>
+            <p class="pr-contact" style="margin-top: 2pt;">
+                <strong>Availability:</strong> Immediate &nbsp;|&nbsp; <strong>Open Locations:</strong> Pan-India &amp; Gulf / GCC (Saudi Arabia, UAE, Qatar, Oman) &nbsp;|&nbsp; <strong>Languages:</strong> English, Hindi, Urdu
+            </p>
+        </div>
+
+        <!-- Profile Summary -->
+        <div class="pr-section">
+            <h2 class="pr-section-title">Professional Summary</h2>
+            <p id="print-summary" style="margin: 0; color: #1e293b;">
+                Computer Science Engineer (CGPA 8.745) with hands-on experience across SQL, Advanced Excel, Power BI, Python, MIS reporting, operational case tracking, and accurate documentation. Immediately available for full-time or contract roles across Pan-India and Gulf / GCC.
+            </p>
+        </div>
+
+        <!-- Technical & Core Skills -->
+        <div class="pr-section">
+            <h2 class="pr-section-title">Technical &amp; Core Skills</h2>
+            <ul class="pr-list" style="margin-top: 0;">
+                <li><strong>Databases &amp; Programming:</strong> MySQL 8.0 (Joins, Aggregations, Subqueries, CTEs, Window Functions, Stored Procedures, Triggers), Python (Pandas, NumPy, Matplotlib), Java</li>
+                <li><strong>Advanced Excel &amp; Visualization:</strong> Pivot Tables, Power Query, Power Pivot, VLOOKUP, XLOOKUP, Conditional Formatting, Power BI, Tableau, KPI &amp; MIS Reporting</li>
+                <li><strong>Operations, Documentation &amp; Data Entry:</strong> Data Entry, Data Validation, Data Cleaning, Accuracy Checking, Record Keeping, File Organization, Case Documentation, Issue Tracking, Follow-up</li>
+                <li><strong>Tools &amp; Concepts:</strong> Git, GitHub, Jupyter Notebook, VS Code, Exploratory Data Analysis (EDA), Data Modelling</li>
+            </ul>
+        </div>
+
+        <!-- Experience & Training -->
+        <div class="pr-section">
+            <h2 class="pr-section-title">Experience &amp; Training</h2>
+            <div class="pr-item">
+                <div class="pr-item-header">
+                    <span class="pr-item-title">Operations Customer Expert I — Teleperformance, Bengaluru</span>
+                    <span class="pr-item-meta">May 2026 – Aug 2026</span>
+                </div>
+                <ul class="pr-list">
+                    <li>Diagnosed customer issues, coordinated with internal teams, maintained detailed case documentation and records through resolution, and tracked case status with accurate follow-ups.</li>
+                </ul>
+            </div>
+            <div class="pr-item">
+                <div class="pr-item-header">
+                    <span class="pr-item-title">Data Analyst Trainee / Intern — Besant Technologies, Bengaluru</span>
+                    <span class="pr-item-meta">Dec 2025 – May 2026</span>
+                </div>
+                <ul class="pr-list">
+                    <li>Cleaned, validated, and transformed data; queried 100,000+ row datasets using SQL; built automated Excel dashboards (Pivot Tables, Power Query) and KPI-based revenue/profit reports.</li>
+                </ul>
+            </div>
+            <div class="pr-item">
+                <div class="pr-item-header">
+                    <span class="pr-item-title">Social Entrepreneurship Intern (Remote) — Hamari Pahchan NGO</span>
+                    <span class="pr-item-meta">Oct 2024 – Dec 2024</span>
+                </div>
+                <ul class="pr-list">
+                    <li>Analysed campaign data to improve outreach strategies, contributing to 25% growth in volunteer engagement.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="pr-section">
+            <h2 class="pr-section-title">Key Projects</h2>
+            <div class="pr-item">
+                <div class="pr-item-header">
+                    <span class="pr-item-title">Retail Customer Behaviour Analysis (Python, Pandas, MySQL, Power BI)</span>
+                    <span class="pr-item-meta">Jun 2026</span>
+                </div>
+                <ul class="pr-list">
+                    <li>Performed EDA and customer segmentation to study revenue drivers, discount impact, and product performance; built an end-to-end pipeline from data cleaning to a Power BI dashboard.</li>
+                </ul>
+            </div>
+            <div class="pr-item">
+                <div class="pr-item-header">
+                    <span class="pr-item-title">Adidas Sales Analytics Dashboard (Power BI, SQL, Excel)</span>
+                    <span class="pr-item-meta">May 2026</span>
+                </div>
+                <ul class="pr-list">
+                    <li>Visualised INR 12 Crore+ sales, INR 4.7 Crore+ profit, and 2M units across Online, Outlet, and In-store channels; identified Street Footwear as top category (37.35% share) and Q3 as strongest quarter.</li>
+                </ul>
+            </div>
+            <div class="pr-item">
+                <div class="pr-item-header">
+                    <span class="pr-item-title">Healthcare Data Intelligence System (MySQL 8.0)</span>
+                    <span class="pr-item-meta">Apr 2026</span>
+                </div>
+                <ul class="pr-list">
+                    <li>Designed a 6-table relational database with 500+ rows of hospital data and wrote 30+ SQL queries using JOINs, aggregations, CASE, CTEs, and window functions.</li>
+                </ul>
+            </div>
+            <div class="pr-item">
+                <div class="pr-item-header">
+                    <span class="pr-item-title">Real Mart Sales Dashboard (Excel, Power Query, Power Pivot)</span>
+                    <span class="pr-item-meta">Mar 2026</span>
+                </div>
+                <ul class="pr-list">
+                    <li>Built a slicer-driven automated MIS dashboard covering INR 6.59 Lakh+ sales and 2,064 orders to track revenue, profit, and product trends.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="pr-section">
+            <h2 class="pr-section-title">Education</h2>
+            <div class="pr-item">
+                <div class="pr-item-header">
+                    <span class="pr-item-title">B.E. in Computer Science and Engineering — Vinayaka Mission's Kirupananda Variyar Engineering College, Salem</span>
+                    <span class="pr-item-meta">2022 – 2026 | CGPA: 8.745</span>
+                </div>
+            </div>
+            <div class="pr-item">
+                <div class="pr-item-header">
+                    <span class="pr-item-title">Higher Secondary Education (12th - Intermediate) — Bihar School Examination Board (BSEB), Bihar</span>
+                    <span class="pr-item-meta">2020 | 58.2%</span>
+                </div>
+            </div>
+            <div class="pr-item" style="margin-bottom: 0;">
+                <div class="pr-item-header">
+                    <span class="pr-item-title">Secondary Education (10th - Matriculation) — Bihar School Examination Board (BSEB), Bihar</span>
+                    <span class="pr-item-meta">2018 | 70.6%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements & Certifications -->
+        <div class="pr-section" style="margin-bottom: 0;">
+            <h2 class="pr-section-title">Achievements, Hackathons &amp; Certifications</h2>
+            <div class="pr-grid-2">
+                <ul class="pr-list" style="margin-top: 0;">
+                    <li><strong>Naukri Campus Young Turks 2026:</strong> 95.70%ile (Round 1); Rank 2,372 (Round 2 - Coding, DS &amp; AI).</li>
+                    <li><strong>Paper Presentation (Apr 2025):</strong> "Airbnb Accommodation Web App", National Conference on Next-Gen Computing.</li>
+                    <li><strong>Smart India Hackathon 2024 &amp; 2023:</strong> AI-driven institution inspection (CV/ML) &amp; AI Water Well Predictor.</li>
+                </ul>
+                <ul class="pr-list" style="margin-top: 0;">
+                    <li>AWS Solutions Architecture Job Simulation (Forage)</li>
+                    <li>Generative AI Mastermind (Outskill)</li>
+                    <li>Product Management 101 (Simplilearn)</li>
+                    <li>Basics of Business Communication (Infosys) &amp; Academic Process Mining Fundamentals</li>
+                </ul>
+            </div>
+        </div>
+    </div>
 
     <!-- Interactive Logic -->
     <script>
@@ -868,6 +1095,8 @@
             const roleButtons = document.querySelectorAll('.role-btn');
             const heroHeadline = document.getElementById('hero-headline');
             const heroSummary = document.getElementById('hero-summary');
+            const printHeadline = document.getElementById('print-headline');
+            const printSummary = document.getElementById('print-summary');
             const skillCards = document.querySelectorAll('.skill-card');
             const projectCards = document.querySelectorAll('.project-card');
 
@@ -883,10 +1112,12 @@
                     btn.classList.remove('bg-slate-800/90', 'text-slate-300', 'font-medium', 'border', 'border-slate-700/70');
                     btn.classList.add('active', 'bg-cyan-500', 'text-slate-950', 'font-semibold', 'shadow-md', 'shadow-cyan-500/20');
 
-                    // Update Hero Headline & Summary
+                    // Update Hero & Print Resume Headline & Summary
                     if (roleProfiles[selectedRole]) {
                         heroHeadline.textContent = roleProfiles[selectedRole].headline;
                         heroSummary.textContent = roleProfiles[selectedRole].summary;
+                        if (printHeadline) printHeadline.textContent = roleProfiles[selectedRole].headline;
+                        if (printSummary) printSummary.textContent = roleProfiles[selectedRole].summary;
                     }
 
                     // Highlight relevant skills and projects
